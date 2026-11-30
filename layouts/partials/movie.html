@@ -1,0 +1,46 @@
+{{- /* Returns title, poster, genres, original title for a movie page. Uses TMDB at build time when HUGO_TMDB_KEY is set; front matter values win. */ -}}
+{{- $title := .Title -}}
+{{- $original := "" -}}
+{{- $poster := .Params.image | default "" -}}
+{{- $genres := .Params.genres | default slice -}}
+{{- $key := getenv "HUGO_TMDB_KEY" -}}
+{{- $imdb := .Params.imdb -}}
+{{- $lang := "en-US" -}}
+{{- if eq .Language.Lang "zh-tw" }}{{ $lang = "zh-TW" }}{{ else if eq .Language.Lang "fr" }}{{ $lang = "fr-FR" }}{{ end -}}
+{{- if and $key $imdb -}}
+  {{- $u := printf "https://api.themoviedb.org/3/find/%s?external_source=imdb_id&api_key=%s" $imdb $key -}}
+  {{- with try (resources.GetRemote $u) -}}
+    {{- if .Err -}}
+      {{- warnf "TMDB lookup failed for %s" $imdb -}}
+    {{- else with .Value -}}
+      {{- $j := . | transform.Unmarshal -}}
+      {{- $kind := "" -}}
+      {{- $id := 0 -}}
+      {{- if $j.movie_results -}}
+        {{- $kind = "movie" -}}
+        {{- $id = (index $j.movie_results 0).id -}}
+      {{- else if $j.tv_results -}}
+        {{- $kind = "tv" -}}
+        {{- $id = (index $j.tv_results 0).id -}}
+      {{- end -}}
+      {{- if $kind -}}
+        {{- $u2 := printf "https://api.themoviedb.org/3/%s/%d?language=%s&api_key=%s" $kind (int $id) $lang $key -}}
+        {{- with try (resources.GetRemote $u2) -}}
+          {{- if .Err -}}
+            {{- warnf "TMDB details failed for %s" $imdb -}}
+          {{- else with .Value -}}
+            {{- $m := . | transform.Unmarshal -}}
+            {{- if and (not $poster) $m.poster_path }}{{ $poster = printf "https://image.tmdb.org/t/p/w500%s" $m.poster_path }}{{ end -}}
+            {{- if and (not $genres) $m.genres -}}
+              {{- $g := slice -}}
+              {{- range $m.genres }}{{ $g = $g | append .name }}{{ end -}}
+              {{- $genres = $g -}}
+            {{- end -}}
+            {{- with $m.original_title }}{{ $original = . }}{{ else with $m.original_name }}{{ $original = . }}{{ end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "title" $title "original" $original "poster" $poster "genres" $genres) -}}

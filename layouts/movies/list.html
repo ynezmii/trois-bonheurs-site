@@ -2,18 +2,44 @@
 <section class="page">
   <h1>{{ .Title }}</h1>
   {{ .Content }}
-  <div class="grid posters">
+
+  <div class="filters">
+    <label class="search">{{ i18n "search_label" }}<input type="search" data-search-input placeholder="{{ i18n "search_movie" }}" autocomplete="off"></label>
+    <label>{{ i18n "filter_year" }}<select data-kind="year"></select></label>
+    <label>{{ i18n "filter_genre" }}<select data-kind="genre"></select></label>
+    <p class="count" data-count></p>
+  </div>
+
+  <p class="unseen" data-unseen data-mail="{{ site.Params.contactEmail }}" data-mail-subject="{{ i18n "recommend_subject" }}" hidden>{{ i18n "unseen" }} <a data-unseen-link href="#">{{ i18n "recommend_link" }}</a></p>
+
+  <div class="grid posters" data-filter-grid data-all="{{ i18n "all" }}" data-no-results="{{ i18n "no_movies" }}">
     {{ range .Pages }}
-    <figure class="card poster">
-      {{ with .Params.image }}<img src="{{ relURL . }}" alt="{{ $.Title }}" loading="lazy">{{ else }}<div class="poster-empty"></div>{{ end }}
+    {{ $m := partial "movie.html" . }}
+    {{ $search := slice $m.title $m.original }}
+    {{ range .Translations }}{{ $search = $search | append .Title }}{{ end }}
+    <figure class="card poster" data-item
+      data-year="{{ .Params.year }}"
+      data-genre="|{{ delimit $m.genres "|" }}|"
+      data-search="{{ delimit $search " " | lower }}">
+      {{ with $m.poster }}<img src="{{ . }}" alt="{{ $m.title }}" loading="lazy" referrerpolicy="no-referrer">{{ else }}<div class="poster-empty"></div>{{ end }}
       <figcaption>
-        <strong>{{ .Title }}</strong>
-        <span>{{ .Params.year }}</span>
+        <strong>{{ $m.title }}</strong>
+        <span>{{ .Params.year }}{{ with $m.genres }} · {{ delimit . ", " }}{{ end }}</span>
         {{ with .Params.score }}<span class="score" title="{{ i18n "score_label" }}">{{ . }}<small>/36</small></span>{{ end }}
+        <small class="logged">{{ i18n "logged_on" }} {{ .Date.Format "2006-01-02" }}</small>
         {{ with .Params.imdb }}<a class="imdb" href="https://www.imdb.com/title/{{ . }}/" target="_blank" rel="noopener">{{ i18n "view_imdb" }}</a>{{ end }}
+        {{ with .Params.imdb }}
+        <div class="votes" data-votes="{{ . }}">
+          <button type="button" data-vote="like">{{ i18n "vote_like" }} <span data-count="like"></span></button>
+          <button type="button" data-vote="dislike">{{ i18n "vote_dislike" }} <span data-count="dislike"></span></button>
+        </div>
+        {{ end }}
       </figcaption>
     </figure>
     {{ end }}
+    <p class="empty" hidden></p>
   </div>
+  <p class="credit">{{ i18n "tmdb_credit" }}</p>
 </section>
+<script src="{{ "js/movies.js" | relURL }}" defer></script>
 {{ end }}
