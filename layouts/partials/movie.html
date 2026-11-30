@@ -31,13 +31,19 @@
   {{- end -}}
 {{- end -}}
 {{- if and $key $id -}}
-  {{- $u2 := printf "https://api.themoviedb.org/3/%s/%d?language=%s&api_key=%s" $kind $id $lang $key -}}
+  {{- $u2 := printf "https://api.themoviedb.org/3/%s/%d?language=%s&append_to_response=images&include_image_language=zh,en,ja,null&api_key=%s" $kind $id $lang $key -}}
   {{- with try (resources.GetRemote $u2) -}}
     {{- with .Err -}}
       {{- warnf "TMDB details failed for id %d" $id -}}
     {{- else with .Value -}}
       {{- $m := . | transform.Unmarshal -}}
       {{- if and (not $poster) $m.poster_path }}{{ $poster = printf "https://image.tmdb.org/t/p/w500%s" $m.poster_path }}{{ end -}}
+      {{- if and (not $poster) $m.images -}}
+        {{- with $m.images.posters -}}
+          {{- $p0 := index . 0 -}}
+          {{- $poster = printf "https://image.tmdb.org/t/p/w500%s" $p0.file_path -}}
+        {{- end -}}
+      {{- end -}}
       {{- if and (not $genres) $m.genres -}}
         {{- $g := slice -}}
         {{- range $m.genres }}{{ $g = $g | append .name }}{{ end -}}

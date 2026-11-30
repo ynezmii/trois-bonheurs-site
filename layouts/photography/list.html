@@ -1,10 +1,43 @@
 {{ define "main" }}
 <section class="page">
+{{ if .Parent.IsHome }}
   <h1>{{ .Title }}</h1>
   {{ .Content }}
 
   <div class="filters">
-    <label>{{ i18n "filter_album" }}<select data-kind="album"></select></label>
+    <label>{{ i18n "filter_ym" }}<select data-kind="ym"></select></label>
+    <label>{{ i18n "filter_camera" }}<select data-kind="camera"></select></label>
+    <label>{{ i18n "filter_film" }}<select data-kind="film"></select></label>
+    <label>{{ i18n "filter_color" }}
+      <select data-kind="color">
+        <option value="">{{ i18n "all" }}</option>
+        <option value="color">{{ i18n "color" }}</option>
+        <option value="bw">{{ i18n "bw" }}</option>
+      </select>
+    </label>
+    <p class="count" data-count></p>
+  </div>
+
+  <div class="grid albums" data-filter-grid data-all="{{ i18n "all" }}" data-no-results="{{ i18n "no_results" }}">
+    {{ range .Sections.ByDate.Reverse }}
+    <a class="album-card" href="{{ .RelPermalink }}" data-item
+      data-ym="{{ .Date.Format "2006-01" }}"
+      data-camera="{{ .Params.camera }}"
+      data-film="{{ .Params.film }}"
+      data-color="{{ .Params.color }}">
+      {{ with .Params.cover }}<img src="{{ relURL . }}" alt="{{ $.Title }}" loading="lazy">{{ else }}<div class="album-empty"></div>{{ end }}
+      <span class="album-name">{{ .Title }}</span>
+      <small>{{ .Date.Format "2006-01" }} · {{ len .Pages }} {{ i18n "photos_unit" }}</small>
+    </a>
+    {{ end }}
+    <p class="empty" hidden></p>
+  </div>
+{{ else }}
+  <p class="back"><a href="{{ .Parent.RelPermalink }}">← {{ i18n "back_to_albums" }}</a></p>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+
+  <div class="filters">
     <label>{{ i18n "filter_ym" }}<select data-kind="ym"></select></label>
     <label>{{ i18n "filter_camera" }}<select data-kind="camera"></select></label>
     <label>{{ i18n "filter_film" }}<select data-kind="film"></select></label>
@@ -21,7 +54,6 @@
   <div class="grid" data-filter-grid data-all="{{ i18n "all" }}" data-no-results="{{ i18n "no_results" }}">
     {{ range .Pages }}
     <figure class="card photo" data-item
-      data-album="{{ .Params.album }}"
       data-ym="{{ .Date.Format "2006-01" }}"
       data-camera="{{ .Params.camera }}"
       data-film="{{ .Params.film }}"
@@ -35,5 +67,6 @@
     {{ end }}
     <p class="empty" hidden></p>
   </div>
+{{ end }}
 </section>
 {{ end }}
