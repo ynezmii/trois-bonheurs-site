@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="page">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <div class="grid posters">
+    {{ range .Pages }}
+    <figure class="card poster">
+      {{ with .Params.image }}<img src="{{ relURL . }}" alt="{{ $.Title }}" loading="lazy">{{ else }}<div class="poster-empty"></div>{{ end }}
+      <figcaption>
+        <strong>{{ .Title }}</strong>
+        <span>{{ .Params.year }}</span>
+        {{ with .Params.score }}<span class="score" title="{{ i18n "score_label" }}">{{ . }}<small>/36</small></span>{{ end }}
+        {{ with .Params.imdb }}<a class="imdb" href="https://www.imdb.com/title/{{ . }}/" target="_blank" rel="noopener">{{ i18n "view_imdb" }}</a>{{ end }}
+      </figcaption>
+    </figure>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

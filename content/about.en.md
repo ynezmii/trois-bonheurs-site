@@ -2,4 +2,11 @@
 title: "About"
 instagram: "https://www.instagram.com/p/DMm2lOpTJXn/"
 ---
-Hello, I am Ynez. I shoot on film and paint in oil. Replace this text with your own story.
+Hey this is Kayoté. Here are the things I love (besides photography and painting obviously)
+
+* Traveling
+* Dancing (lindyhop, waacking, hiphop......)
+* Jazz
+* Coffee
+* Movies
+* Sports: Jogging, swimming, boxing
