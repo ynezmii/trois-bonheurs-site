@@ -95,3 +95,4 @@ button, input, select { font-family: inherit; }
 .lightbox .heart.on svg { fill: #ff6b5e; stroke: #ff6b5e; }
 .lb-close { position: absolute; top: .6rem; right: 1rem; font-size: 2.2rem; line-height: 1; background: transparent; border: 0; color: #fff; cursor: pointer; padding: .2rem .6rem; }
 body.lb-open { overflow: hidden; }
+.score i.half { background: linear-gradient(to right, var(--ink) 50%, transparent 50%); }

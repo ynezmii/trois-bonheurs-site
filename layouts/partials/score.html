@@ -1,2 +1,4 @@
-{{- $n := int . -}}
-<span class="score" title="{{ $n }}/5" role="img" aria-label="{{ $n }}/5">{{ range seq 5 }}<i{{ if le . $n }} class="on"{{ end }}></i>{{ end }}</span>
+{{- $n := float . -}}
+{{- $full := int (math.Floor $n) -}}
+{{- $half := gt $n (float $full) -}}
+<span class="score" title="{{ . }}/5" role="img" aria-label="{{ . }}/5">{{ range seq 5 }}<i{{ if le . $full }} class="on"{{ else if and $half (eq . (add $full 1)) }} class="half"{{ end }}></i>{{ end }}</span>
