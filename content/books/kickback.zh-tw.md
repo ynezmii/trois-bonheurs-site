@@ -1,6 +1,6 @@
 ---
 title: "黑錢"
-author: "David Montero"
+author: "大衛．蒙特羅"
 date: 2026-11-30
 weight: 2
 # image: "/images/books/kickback.jpg"
