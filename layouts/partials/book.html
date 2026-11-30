@@ -1,0 +1,51 @@
+{{- /* Cover lookup order: image (own file) > cover_url > cover_page (og:image of a shop page) > Google Books search. */ -}}
+{{- $cover := .Params.image | default "" -}}
+{{- $src := .Params.source | default "" -}}
+{{- $srcName := .Params.source_name | default "" -}}
+{{- $page := .Params.cover_page | default "" -}}
+{{- $q := .Params.cover_query | default "" -}}
+{{- if and (not $cover) .Params.cover_url }}{{ $cover = .Params.cover_url }}{{ end -}}
+{{- if and (not $cover) $page -}}
+  {{- with try (resources.GetRemote $page) -}}
+    {{- with .Err -}}
+      {{- warnf "Cover page fetch failed: %s" $page -}}
+    {{- else with .Value -}}
+      {{- $html := printf "%s" .Content -}}
+      {{- $tags := findRE `<meta[^>]*og:image[^>]*>` $html 1 -}}
+      {{- if $tags -}}
+        {{- $u := replaceRE `^.*content="([^"]+)".*$` "$1" (index $tags 0) -}}
+        {{- if hasPrefix $u "http" -}}
+          {{- $cover = $u -}}
+          {{- if not $src }}{{ $src = $page }}{{ end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and (not $cover) $q -}}
+  {{- $u := printf "https://www.googleapis.com/books/v1/volumes?q=%s&maxResults=1&printType=books" ($q | urlquery) -}}
+  {{- $gk := getenv "HUGO_GOOGLE_BOOKS_KEY" -}}
+  {{- if $gk }}{{ $u = printf "%s&key=%s" $u $gk }}{{ end -}}
+  {{- with try (resources.GetRemote $u) -}}
+    {{- with .Err -}}
+      {{- warnf "Google Books lookup failed: %s" $q -}}
+    {{- else with .Value -}}
+      {{- $j := . | transform.Unmarshal -}}
+      {{- if $j.items -}}
+        {{- $item := index $j.items 0 -}}
+        {{- if $item.volumeInfo.imageLinks -}}
+          {{- $t := $item.volumeInfo.imageLinks.thumbnail -}}
+          {{- if $t -}}
+            {{- $t = replaceRE `^http://` "https://" $t -}}
+            {{- $t = replaceRE `&edge=curl` "" $t -}}
+            {{- $t = replaceRE `zoom=1` "zoom=2" $t -}}
+            {{- $cover = $t -}}
+            {{- $src = printf "https://books.google.com/books?id=%s" $item.id -}}
+            {{- $srcName = "Google Books" -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "cover" $cover "source" $src "source_name" $srcName) -}}

@@ -4,12 +4,14 @@
   {{ .Content }}
   <div class="grid books">
     {{ range .Pages }}
+    {{ $b := partial "book.html" . }}
+    {{ $title := .Title }}
     <figure class="card book">
-      {{ with .Params.image }}<img class="cover" src="{{ relURL . }}" alt="{{ .Title }}" loading="lazy">{{ else }}<div class="cover-empty"><span>{{ .Title }}</span></div>{{ end }}
+      {{ with $b.cover }}<img class="cover" src="{{ . }}" alt="{{ $title }}" loading="lazy" referrerpolicy="no-referrer">{{ else }}<div class="cover-empty"><span>{{ $title }}</span></div>{{ end }}
       <figcaption>
         <strong>{{ .Title }}</strong>
         {{ with .Params.author }}<span class="author">{{ . }}</span>{{ end }}
-        {{ $sn := .Params.source_name | default "" }}{{ with .Params.source }}<a class="src" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "source_label" }}{{ with $sn }}: {{ . }}{{ end }}</a>{{ end }}
+        {{ if and $b.cover $b.source }}<a class="src" href="{{ $b.source }}" target="_blank" rel="noopener">{{ i18n "source_label" }}{{ with $b.source_name }}: {{ . }}{{ end }}</a>{{ end }}
         {{ with .Params.score }}{{ partial "score.html" . }}{{ end }}
         <small class="logged">{{ i18n "logged_on" }} {{ .Date.Format "2006-01-02" }}</small>
       </figcaption>
