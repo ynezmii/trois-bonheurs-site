@@ -1,45 +1,49 @@
-{{- /* Returns title, poster, genres, original title for a movie page. Uses TMDB at build time when HUGO_TMDB_KEY is set; front matter values win. */ -}}
+{{- /* Returns title, poster, genres, original title. TMDB at build time when HUGO_TMDB_KEY is set; front matter values win. */ -}}
 {{- $title := .Title -}}
 {{- $original := "" -}}
 {{- $poster := .Params.image | default "" -}}
 {{- $genres := .Params.genres | default slice -}}
 {{- $key := getenv "HUGO_TMDB_KEY" -}}
 {{- $imdb := .Params.imdb -}}
+{{- $kind := "movie" -}}
+{{- if .Params.tmdbtype }}{{ $kind = .Params.tmdbtype }}{{ end -}}
+{{- $id := 0 -}}
+{{- if .Params.tmdb }}{{ $id = int .Params.tmdb }}{{ end -}}
 {{- $lang := "en-US" -}}
 {{- if eq .Language.Lang "zh-tw" }}{{ $lang = "zh-TW" }}{{ else if eq .Language.Lang "fr" }}{{ $lang = "fr-FR" }}{{ end -}}
-{{- if and $key $imdb -}}
+{{- if and $key (not $id) $imdb -}}
   {{- $u := printf "https://api.themoviedb.org/3/find/%s?external_source=imdb_id&api_key=%s" $imdb $key -}}
   {{- with try (resources.GetRemote $u) -}}
     {{- with .Err -}}
       {{- warnf "TMDB lookup failed for %s" $imdb -}}
     {{- else with .Value -}}
       {{- $j := . | transform.Unmarshal -}}
-      {{- $kind := "" -}}
-      {{- $id := 0 -}}
       {{- if $j.movie_results -}}
+        {{- $first := index $j.movie_results 0 -}}
         {{- $kind = "movie" -}}
-        {{- $id = (index $j.movie_results 0).id -}}
+        {{- $id = int $first.id -}}
       {{- else if $j.tv_results -}}
+        {{- $first := index $j.tv_results 0 -}}
         {{- $kind = "tv" -}}
-        {{- $id = (index $j.tv_results 0).id -}}
+        {{- $id = int $first.id -}}
       {{- end -}}
-      {{- if $kind -}}
-        {{- $u2 := printf "https://api.themoviedb.org/3/%s/%d?language=%s&api_key=%s" $kind (int $id) $lang $key -}}
-        {{- with try (resources.GetRemote $u2) -}}
-          {{- with .Err -}}
-            {{- warnf "TMDB details failed for %s" $imdb -}}
-          {{- else with .Value -}}
-            {{- $m := . | transform.Unmarshal -}}
-            {{- if and (not $poster) $m.poster_path }}{{ $poster = printf "https://image.tmdb.org/t/p/w500%s" $m.poster_path }}{{ end -}}
-            {{- if and (not $genres) $m.genres -}}
-              {{- $g := slice -}}
-              {{- range $m.genres }}{{ $g = $g | append .name }}{{ end -}}
-              {{- $genres = $g -}}
-            {{- end -}}
-            {{- with $m.original_title }}{{ $original = . }}{{ else with $m.original_name }}{{ $original = . }}{{ end -}}
-          {{- end -}}
-        {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $key $id -}}
+  {{- $u2 := printf "https://api.themoviedb.org/3/%s/%d?language=%s&api_key=%s" $kind $id $lang $key -}}
+  {{- with try (resources.GetRemote $u2) -}}
+    {{- with .Err -}}
+      {{- warnf "TMDB details failed for id %d" $id -}}
+    {{- else with .Value -}}
+      {{- $m := . | transform.Unmarshal -}}
+      {{- if and (not $poster) $m.poster_path }}{{ $poster = printf "https://image.tmdb.org/t/p/w500%s" $m.poster_path }}{{ end -}}
+      {{- if and (not $genres) $m.genres -}}
+        {{- $g := slice -}}
+        {{- range $m.genres }}{{ $g = $g | append .name }}{{ end -}}
+        {{- $genres = $g -}}
       {{- end -}}
+      {{- with $m.original_title }}{{ $original = . }}{{ else with $m.original_name }}{{ $original = . }}{{ end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

@@ -1,7 +1,7 @@
 ---
 title: "世界最爛的人"
 date: 2026-11-30
-weight: 8
+weight: 9
 year: 2021
 score: 2
 imdb: "tt10370710"

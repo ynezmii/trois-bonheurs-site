@@ -5,10 +5,11 @@
   <div class="grid books">
     {{ range .Pages }}
     <figure class="card book">
-      {{ with .Params.image }}<img class="cover" src="{{ relURL . }}" alt="{{ .Title }}" loading="lazy">{{ else }}<div class="cover-empty"></div>{{ end }}
+      {{ with .Params.image }}<img class="cover" src="{{ relURL . }}" alt="{{ .Title }}" loading="lazy">{{ else }}<div class="cover-empty"><span>{{ .Title }}</span></div>{{ end }}
       <figcaption>
         <strong>{{ .Title }}</strong>
         {{ with .Params.author }}<span class="author">{{ . }}</span>{{ end }}
+        {{ $sn := .Params.source_name | default "" }}{{ with .Params.source }}<a class="src" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "source_label" }}{{ with $sn }}: {{ . }}{{ end }}</a>{{ end }}
         {{ with .Params.score }}{{ partial "score.html" . }}{{ end }}
         <small class="logged">{{ i18n "logged_on" }} {{ .Date.Format "2006-01-02" }}</small>
       </figcaption>
