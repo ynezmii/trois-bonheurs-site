@@ -1,7 +1,7 @@
 ---
 title: "A Moveable Feast"
-date: 2026-11-30T03:00:00
-# author: ""
+author: "Ernest Hemingway"
+date: 2026-11-30
+weight: 4
 # image: "/images/books/a-moveable-feast.jpg"
-# score: 5
 ---

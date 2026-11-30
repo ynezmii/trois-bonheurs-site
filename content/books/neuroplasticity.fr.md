@@ -1,7 +1,7 @@
 ---
-title: "神經可塑性"
-date: 2026-11-30T00:00:00
-# author: ""
+title: "Rewire"
+author: "Nicole Vignola"
+date: 2026-11-30
+weight: 1
 # image: "/images/books/neuroplasticity.jpg"
-# score: 5
 ---

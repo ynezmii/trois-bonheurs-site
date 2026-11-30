@@ -1,7 +1,7 @@
 ---
 title: "Sapiens : Une brève histoire de l'humanité"
-date: 2026-11-30T04:00:00
-# author: ""
+author: "Yuval Noah Harari"
+date: 2026-11-30
+weight: 5
 # image: "/images/books/sapiens.jpg"
-# score: 5
 ---

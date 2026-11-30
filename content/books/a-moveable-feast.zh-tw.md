@@ -1,7 +1,7 @@
 ---
 title: "流動的盛宴"
-date: 2026-11-30T03:00:00
-# author: ""
+author: "海明威"
+date: 2026-11-30
+weight: 4
 # image: "/images/books/a-moveable-feast.jpg"
-# score: 5
 ---

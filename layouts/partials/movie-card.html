@@ -1,0 +1,22 @@
+{{- $m := partial "movie.html" . -}}
+{{- $search := slice $m.title $m.original -}}
+{{- range .Translations }}{{ $search = $search | append .Title }}{{ end -}}
+<figure class="card poster" data-item
+  data-year="{{ .Params.year }}"
+  data-genre="|{{ delimit $m.genres "|" }}|"
+  data-search="{{ delimit $search " " | lower }}">
+  {{ with $m.poster }}<img src="{{ . }}" alt="{{ $m.title }}" loading="lazy" referrerpolicy="no-referrer">{{ else }}<div class="poster-empty"></div>{{ end }}
+  <figcaption>
+    <strong>{{ $m.title }}</strong>
+    <span>{{ .Params.year }}{{ with $m.genres }} · {{ delimit . ", " }}{{ end }}</span>
+    {{ with .Params.score }}{{ partial "score.html" . }}{{ end }}
+    <small class="logged">{{ i18n "logged_on" }} {{ .Date.Format "2006-01-02" }}</small>
+    {{ with .Params.imdb }}<a class="imdb" href="https://www.imdb.com/title/{{ . }}/" target="_blank" rel="noopener">{{ i18n "view_imdb" }}</a>{{ end }}
+    {{ with .Params.imdb }}
+    <div class="votes" data-votes="{{ . }}">
+      <button type="button" data-vote="like">{{ i18n "vote_like" }} <span data-count="like"></span></button>
+      <button type="button" data-vote="dislike">{{ i18n "vote_dislike" }} <span data-count="dislike"></span></button>
+    </div>
+    {{ end }}
+  </figcaption>
+</figure>

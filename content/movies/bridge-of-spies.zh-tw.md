@@ -1,8 +1,9 @@
 ---
 title: "間諜橋"
 date: 2026-11-30
+weight: 2
 year: 2015
-imdb: "tt3682448"
-# image: "/images/movies/bridge-of-spies.jpg"
 score: 5
+imdb: "tt3682448"
+favorite: true
 ---
