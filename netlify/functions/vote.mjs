@@ -1,6 +1,6 @@
 import { getStore } from "@netlify/blobs";
 
-const ID = /^(tt\d{5,10}|tmdb-\d{3,9})$/;
+const ID = /^(tt\d{5,10}|tmdb-\d{3,9}|ph-[A-Za-z0-9_-]{3,40})$/;
 const isVote = (v) => v === "like" || v === "dislike";
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {

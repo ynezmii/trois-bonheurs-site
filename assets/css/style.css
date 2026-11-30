@@ -75,3 +75,23 @@ button, input, select { font-family: inherit; }
 .back a { color: var(--muted); text-decoration: none; }
 @media (max-width: 900px) { .albums { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 600px) { .albums { grid-template-columns: repeat(2, 1fr); } }
+
+/* photo zoom + hearts */
+.photo img[data-zoom] { cursor: zoom-in; }
+.card.photo figcaption { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: .5rem; }
+.card.photo .cap { display: flex; flex-direction: column; }
+.heart { font: inherit; font-size: .85rem; display: inline-flex; align-items: center; gap: .3rem; background: transparent; border: 0; color: var(--muted); cursor: pointer; padding: .1rem .2rem; }
+.heart svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.heart:hover { color: #c0392b; }
+.heart.on { color: #c0392b; }
+.heart.on svg { fill: #c0392b; stroke: #c0392b; }
+.lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(15,15,15,.92); display: flex; align-items: center; justify-content: center; padding: 3rem 1rem 1rem; }
+.lightbox[hidden] { display: none; }
+.lightbox figure { margin: 0; max-width: 100%; display: flex; flex-direction: column; align-items: center; }
+.lightbox img { max-width: 100%; max-height: 82vh; width: auto; height: auto; display: block; }
+.lightbox figcaption { display: flex; gap: 1rem; align-items: center; margin-top: .7rem; color: #ddd; font-size: .9rem; }
+.lightbox .heart { color: #ddd; }
+.lightbox .heart.on { color: #ff6b5e; }
+.lightbox .heart.on svg { fill: #ff6b5e; stroke: #ff6b5e; }
+.lb-close { position: absolute; top: .6rem; right: 1rem; font-size: 2.2rem; line-height: 1; background: transparent; border: 0; color: #fff; cursor: pointer; padding: .2rem .6rem; }
+body.lb-open { overflow: hidden; }

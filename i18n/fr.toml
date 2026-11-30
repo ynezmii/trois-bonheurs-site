@@ -40,3 +40,6 @@ watched_on = "Vu en"
 source_label = "Source"
 photos_unit = "photos"
 back_to_albums = "Tous les albums"
+
+like_photo = "J'aime cette photo"
+close = "Fermer"

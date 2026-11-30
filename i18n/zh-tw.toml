@@ -40,3 +40,6 @@ watched_on = "看過於"
 source_label = "出處"
 photos_unit = "張"
 back_to_albums = "所有相簿"
+
+like_photo = "我喜歡這張"
+close = "關閉"
