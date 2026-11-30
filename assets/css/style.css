@@ -101,3 +101,16 @@ body.lb-open { overflow: hidden; }
 .card.photo .frame { position: relative; aspect-ratio: 3 / 2; }
 .card.photo .frame img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; background: transparent; }
 .album-card small.gear { display: block; }
+
+/* gear icons */
+.gear { margin-top: 3.5rem; }
+.gear h2 { font-size: 1.05rem; font-weight: 500; letter-spacing: .04em; margin: 2rem 0 .8rem; }
+.gear-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.2rem 1.6rem; }
+.gear-list button { font: inherit; background: transparent; border: 0; padding: .3rem; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: .4rem; width: 8.5rem; text-align: center; }
+.gear-list svg { width: 6.5rem; height: 4.3rem; display: block; }
+.gear-list.films svg { width: 3.4rem; height: 4.5rem; }
+.gear-list span { font-size: .82rem; color: var(--muted); line-height: 1.3; }
+.gear-list button:hover span, .gear-list button.on span { color: var(--ink); }
+.gear-list button.on { text-decoration: underline; text-underline-offset: 4px; }
+.gear-list button.none { cursor: default; opacity: .8; }
+.gear-hint { font-size: .8rem; color: var(--muted); margin-top: 1.5rem; }

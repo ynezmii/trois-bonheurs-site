@@ -43,3 +43,7 @@ back_to_albums = "所有相簿"
 
 like_photo = "我喜歡這張"
 close = "關閉"
+
+gear_cameras = "我用的相機"
+gear_films = "我用的底片"
+gear_hint = "點選可篩出對應的相簿，再點一次取消。"

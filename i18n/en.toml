@@ -43,3 +43,7 @@ back_to_albums = "All albums"
 
 like_photo = "I like this photo"
 close = "Close"
+
+gear_cameras = "Cameras I use"
+gear_films = "Films I use"
+gear_hint = "Tap to filter the albums; tap again to clear."

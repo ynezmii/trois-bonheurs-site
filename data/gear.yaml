@@ -1,0 +1,13 @@
+cameras:
+  - { name: "Kyocera Twintec AF", icon: compact, match: "Kyocera Twintec AF" }
+  - { name: "Canon A-1", icon: slr, match: "Canon A-1" }
+  - { name: "FUJI HITE DATE", icon: compact2, match: "FUJI HITE DATE" }
+  - { name: "Minolta Panorama Zoom 135", icon: pano, match: "Minolta Panorama Zoom 135" }
+  - { name: "FUJI Simple Ace", icon: dispo, match: "FUJI Simple Ace" }
+  - { name: "Kodak FunSaver", icon: dispo2, match: "Kodak FunSaver" }
+films:
+  - { name: "Fuji 業務用 100", iso: "100", match: "Fuji 業務用 100" }
+  - { name: "Fuji 業務用 400", iso: "400", match: "Fuji 業務用 400" }
+  - { name: "Ilford Pan 400", iso: "400", match: "Ilford Pan 400" }
+  - { name: "Ilford Pan 100", iso: "100", match: "Ilford Pan 100" }
+  - { name: "Polaroid HighDefinition plus 200", iso: "200", match: "Polaroid HighDefinition plus 200 24exp" }

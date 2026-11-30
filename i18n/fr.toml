@@ -43,3 +43,7 @@ back_to_albums = "Tous les albums"
 
 like_photo = "J'aime cette photo"
 close = "Fermer"
+
+gear_cameras = "Mes appareils"
+gear_films = "Mes pellicules"
+gear_hint = "Touchez pour filtrer les albums ; touchez à nouveau pour annuler."

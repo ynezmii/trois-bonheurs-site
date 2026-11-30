@@ -33,6 +33,8 @@
     {{ end }}
     <p class="empty" hidden></p>
   </div>
+  {{ partial "gear.html" . }}
+  <script src="{{ "js/gear.js" | relURL }}" defer></script>
 {{ else }}
   <p class="back"><a href="{{ .Parent.RelPermalink }}">← {{ i18n "back_to_albums" }}</a></p>
   <h1>{{ .Title }}</h1>
