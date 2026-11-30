@@ -96,3 +96,8 @@ button, input, select { font-family: inherit; }
 .lb-close { position: absolute; top: .6rem; right: 1rem; font-size: 2.2rem; line-height: 1; background: transparent; border: 0; color: #fff; cursor: pointer; padding: .2rem .6rem; }
 body.lb-open { overflow: hidden; }
 .score i.half { background: linear-gradient(to right, var(--ink) 50%, transparent 50%); }
+
+/* photo grid: every photo sits in the same 3:2 frame, portraits shrink to fit */
+.card.photo .frame { position: relative; aspect-ratio: 3 / 2; }
+.card.photo .frame img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; background: transparent; }
+.album-card small.gear { display: block; }

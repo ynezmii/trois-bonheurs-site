@@ -28,6 +28,7 @@
       {{ with .Params.cover }}<img src="{{ relURL . }}" alt="{{ $.Title }}" loading="lazy">{{ else }}<div class="album-empty"></div>{{ end }}
       <span class="album-name">{{ .Title }}</span>
       <small>{{ .Date.Format "2006-01" }} · {{ len .Pages }} {{ i18n "photos_unit" }}</small>
+      <small class="gear">{{ .Params.camera }} · {{ .Params.film }}</small>
     </a>
     {{ end }}
     <p class="empty" hidden></p>
@@ -59,7 +60,7 @@
       data-film="{{ .Params.film }}"
       data-color="{{ .Params.color }}">
       {{ $pid := "" }}{{ with .Params.image }}{{ $pid = printf "ph-%s" (strings.TrimSuffix (path.Ext .) (path.Base .)) }}{{ end }}
-      {{ with .Params.image }}<img src="{{ relURL . }}" alt="{{ $.Title }}" loading="lazy" data-zoom data-title="{{ $.Title }}" data-pid="{{ $pid }}">{{ end }}
+      {{ with .Params.image }}<div class="frame"><img src="{{ relURL . }}" alt="{{ $.Title }}" loading="lazy" data-zoom data-title="{{ $.Title }}" data-pid="{{ $pid }}"></div>{{ end }}
       <figcaption>
         <span class="cap"><strong>{{ .Title }}</strong>
         <small>{{ .Date.Format "2006-01" }} · {{ .Params.camera }} · {{ .Params.film }}</small></span>
