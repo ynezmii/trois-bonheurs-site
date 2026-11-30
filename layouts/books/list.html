@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="page">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <div class="grid books">
+    {{ range .Pages }}
+    <figure class="card book">
+      {{ with .Params.image }}<img class="cover" src="{{ relURL . }}" alt="{{ .Title }}" loading="lazy">{{ else }}<div class="cover-empty"></div>{{ end }}
+      <figcaption>
+        <strong>{{ .Title }}</strong>
+        {{ with .Params.author }}<span class="author">{{ . }}</span>{{ end }}
+        {{ with .Params.score }}{{ partial "score.html" . }}{{ end }}
+        <small class="logged">{{ i18n "logged_on" }} {{ .Date.Format "2006-01-02" }}</small>
+      </figcaption>
+    </figure>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

@@ -25,7 +25,7 @@
       <figcaption>
         <strong>{{ $m.title }}</strong>
         <span>{{ .Params.year }}{{ with $m.genres }} · {{ delimit . ", " }}{{ end }}</span>
-        {{ with .Params.score }}<span class="score" title="{{ i18n "score_label" }}">{{ . }}<small>/36</small></span>{{ end }}
+        {{ with .Params.score }}{{ partial "score.html" . }}{{ end }}
         <small class="logged">{{ i18n "logged_on" }} {{ .Date.Format "2006-01-02" }}</small>
         {{ with .Params.imdb }}<a class="imdb" href="https://www.imdb.com/title/{{ . }}/" target="_blank" rel="noopener">{{ i18n "view_imdb" }}</a>{{ end }}
         {{ with .Params.imdb }}

@@ -40,14 +40,22 @@ button, input, select { font-family: inherit; }
 .hero-photo img { width: 100%; height: auto; display: block; }
 .posters { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .poster img, .poster-empty { aspect-ratio: 2 / 3; object-fit: cover; width: 100%; background: #e9e6df; }
-.score { display: inline-block; align-self: flex-start; margin-top: .3rem; padding: .1rem .6rem; border: 1px solid var(--ink); color: var(--ink); font-size: 1.1rem; letter-spacing: .08em; }
-.score small { font-size: .7rem; color: var(--muted); margin-left: .15rem; }
 .imdb { font-size: .8rem; color: var(--muted); margin-top: .3rem; }
 .filters .search input { margin-top: .25rem; padding: .4rem .5rem; font: inherit; background: #fff; border: 1px solid #cfcac0; min-width: 14rem; }
 .unseen { margin: 1.5rem 0 0; padding: 1rem 1.2rem; border: 1px dashed #cfcac0; }
-.logged { color: var(--muted); font-size: .8rem; }
 .votes { display: flex; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
 .votes button { font: inherit; font-size: .8rem; padding: .25rem .6rem; background: transparent; border: 1px solid #cfcac0; color: var(--ink); cursor: pointer; }
 .votes button:hover { border-color: var(--ink); }
 .votes button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .credit { margin-top: 3rem; font-size: .75rem; color: var(--muted); text-align: center; }
+.score { display: inline-flex; gap: 4px; align-self: flex-start; margin-top: .4rem; }
+.score i { display: block; width: 13px; height: 17px; border: 1.5px solid var(--ink); border-radius: 2px; }
+.score i.on { background: var(--ink); }
+.logged { display: none; color: var(--muted); font-size: .8rem; }
+.owner .logged { display: block; }
+.books { grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }
+.books .cover, .books .cover-empty { width: 100%; height: auto; display: block; background: #e9e6df; }
+.books .cover-empty { aspect-ratio: 2 / 3; }
+.books .author { font-size: .8rem; }
+@media (max-width: 900px) { .books { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 520px) { .books { grid-template-columns: repeat(2, 1fr); } }

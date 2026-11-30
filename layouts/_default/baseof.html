@@ -12,6 +12,7 @@
   {{ range .AllTranslations }}
   <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
   {{ end }}
+  <script>try{var q=location.search;if(/[?&]owner=1/.test(q))localStorage.setItem('owner','1');if(/[?&]owner=0/.test(q))localStorage.removeItem('owner');if(localStorage.getItem('owner')==='1')document.documentElement.classList.add('owner')}catch(e){}</script>
 </head>
 <body>
 <header class="site-header">
@@ -21,6 +22,7 @@
     <a href="{{ "paintings/" | relLangURL }}">{{ i18n "nav_paintings" }}</a>
     <a href="{{ "photography/" | relLangURL }}">{{ i18n "nav_photos" }}</a>
     <a href="{{ "movies/" | relLangURL }}">{{ i18n "nav_movies" }}</a>
+    <a href="{{ "books/" | relLangURL }}">{{ i18n "nav_books" }}</a>
   </nav>
   <div class="langs">
     {{ range .AllTranslations }}
