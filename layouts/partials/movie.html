@@ -10,7 +10,7 @@
 {{- if and $key $imdb -}}
   {{- $u := printf "https://api.themoviedb.org/3/find/%s?external_source=imdb_id&api_key=%s" $imdb $key -}}
   {{- with try (resources.GetRemote $u) -}}
-    {{- if .Err -}}
+    {{- with .Err -}}
       {{- warnf "TMDB lookup failed for %s" $imdb -}}
     {{- else with .Value -}}
       {{- $j := . | transform.Unmarshal -}}
@@ -26,7 +26,7 @@
       {{- if $kind -}}
         {{- $u2 := printf "https://api.themoviedb.org/3/%s/%d?language=%s&api_key=%s" $kind (int $id) $lang $key -}}
         {{- with try (resources.GetRemote $u2) -}}
-          {{- if .Err -}}
+          {{- with .Err -}}
             {{- warnf "TMDB details failed for %s" $imdb -}}
           {{- else with .Value -}}
             {{- $m := . | transform.Unmarshal -}}
