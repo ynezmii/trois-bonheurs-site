@@ -80,9 +80,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var ids = boxes.map(function (b) { return b.getAttribute('data-votes'); });
   fetch('/api/vote?ids=' + ids.join(','))
-    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (r) { if (!r.ok) throw new Error('no api'); return r.json(); })
     .then(function (all) { boxes.forEach(function (b) { paint(b, all[b.getAttribute('data-votes')]); }); })
-    .catch(function () { boxes.forEach(function (b) { paint(b, null); }); });
+    .catch(function () { boxes.forEach(function (b) { b.hidden = true; }); });
 
   boxes.forEach(function (box) {
     var id = box.getAttribute('data-votes');

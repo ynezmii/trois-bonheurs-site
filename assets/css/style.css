@@ -114,3 +114,5 @@ body.lb-open { overflow: hidden; }
 .gear-list button.on { text-decoration: underline; text-underline-offset: 4px; }
 .gear-list button.none { cursor: default; opacity: .8; }
 .gear-hint { font-size: .8rem; color: var(--muted); margin-top: 1.5rem; }
+
+[hidden] { display: none !important; }

@@ -2,6 +2,7 @@
 {{- $title := .Title -}}
 {{- $original := "" -}}
 {{- $poster := .Params.image | default "" -}}
+{{- if hasPrefix $poster "/" }}{{ $poster = relURL (strings.TrimPrefix "/" $poster) }}{{ end -}}
 {{- $genres := .Params.genres | default slice -}}
 {{- $key := getenv "HUGO_TMDB_KEY" -}}
 {{- $imdb := .Params.imdb -}}

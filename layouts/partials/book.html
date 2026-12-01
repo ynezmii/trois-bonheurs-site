@@ -1,5 +1,6 @@
 {{- /* Cover lookup order: image (own file) > cover_url > cover_page (og:image of a shop page) > Google Books search. */ -}}
 {{- $cover := .Params.image | default "" -}}
+{{- if hasPrefix $cover "/" }}{{ $cover = relURL (strings.TrimPrefix "/" $cover) }}{{ end -}}
 {{- $src := .Params.source | default "" -}}
 {{- $srcName := .Params.source_name | default "" -}}
 {{- $page := .Params.cover_page | default "" -}}

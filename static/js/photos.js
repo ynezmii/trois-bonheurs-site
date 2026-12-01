@@ -26,12 +26,12 @@ document.addEventListener('DOMContentLoaded', function () {
   var ids = hearts.map(function (b) { return b.getAttribute('data-heart'); });
   if (ids.length) {
     fetch('/api/vote?ids=' + ids.join(','))
-      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (r) { if (!r.ok) throw new Error('no api'); return r.json(); })
       .then(function (all) {
         Object.keys(all).forEach(function (k) { counts[k] = all[k].like || 0; });
         paintAll();
       })
-      .catch(function () { paintAll(); });
+      .catch(function () { hearts.concat([lbHeart]).forEach(function (b) { b.hidden = true; }); lbHeart.dataset.off = '1'; });
   }
   paintAll();
 
@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', function () {
     lbImg.src = img.currentSrc || img.src;
     lbImg.alt = img.alt || '';
     lbTitle.textContent = img.getAttribute('data-title') || '';
-    lbHeart.hidden = !current;
+    lbHeart.hidden = !current || lbHeart.dataset.off === '1';
     lb.hidden = false;
     document.body.classList.add('lb-open');
     paintAll();

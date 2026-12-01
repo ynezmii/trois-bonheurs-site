@@ -5,7 +5,7 @@
   <div class="grid">
     {{ range .Pages }}
     <figure class="card">
-      {{ with .Params.image }}<img src="{{ relURL . }}" alt="" loading="lazy">{{ end }}
+      {{ with .Params.image }}<img src="{{ relURL (strings.TrimPrefix "/" .) }}" alt="" loading="lazy">{{ end }}
       <figcaption>
         <strong>{{ .Title }}</strong>
         <span>{{ .Params.year }} · {{ .Params.medium }} · {{ .Params.size }}</span>
